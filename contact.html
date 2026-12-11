@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khetisathi - Contact</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .contact-grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+            gap:25px;
+            margin-top:25px;
+        }
+        .contact-card{
+            background:white;
+            border-radius:16px;
+            padding:25px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            border-top:6px solid #015B46;
+            line-height:1.7;
+            color:#333;
+        }
+        .contact-card h3{
+            color:#015B46;
+            margin-top:0;
+        }
+        .contact-card a{
+            color:#015B46;
+            font-weight:bold;
+        }
+    </style>
+    <script src="js/i18n-ne.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e7d32"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="js/pwa.js" defer></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html" aria-label="KhetiSathi home">
+            <img src="images/logo.png" alt="KhetiSathi logo" width="44" height="48">
+            <h2>KHETISATHI</h2>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+
+            <div class="dropdown">
+                <a href="about.html">About Us ▾</a>
+                <div class="dropdown-content">
+                    <a href="about.html">Introduction</a>
+                    <a href="problem.html">Problem &amp; Challenges</a>
+                </div>
+            </div>
+
+            <a href="crops/crops.html">Crops</a>
+            <a href="calendar/calendar.html">Calendar</a>
+            <a href="fertilizer.html">Fertilizer</a>
+            <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">नेपाली</button>
+        </nav>
+    </header>
+
+    <!-- Top banner -->
+    <div class="hero">
+        <h1>Contact</h1>
+        <p>A little about us and where to find us</p>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">About Us</h2>
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <h3>Who we are</h3>
+                <p>
+                    We are Team Avenger, a group of students building Khetisathi at a hackathon.
+                    Khetisathi is a friendly farming companion for Nepali farmers, with
+                    information on crops, the farming calendar and fertilizers.
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Our team</h3>
+                <p>
+                    Aayush Mandal<br>
+                    Anurag Chaudhary<br>
+                    Basant Bam<br>
+                    Bhumika Yadav<br>
+                    Bikash Raj Rana Magar
+                </p>
+            </div>
+
+            <div class="contact-card">
+                <h3>Find us</h3>
+                <p>
+                    Himalayan Whitehouse International College<br>
+                    <a href="https://maps.app.goo.gl/5LBcttJMCPRynB2v8">View on Google Maps</a>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        
+        <div>
+            <h3>Team Avenger:</h3>
+            <p>
+                Aayush Mandal<br>
+                Anurag Chaudhary<br>
+                Basant Bam<br>
+                Bhumika Yadav<br>
+                Bikash Raj Rana Magar<br>
+            </p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <p><strong>Ministry of Agriculture and Livestock Development (MoALD)</strong><br><a href="tel:014211665">014211665</a> | <a href="mailto:gunaso@moafe.gov.np">gunaso@moafe.gov.np</a></p>
+            <p><strong>Agriculture Information and Training Center (AITC)</strong><br><a href="tel:0915422258">0915422258</a> | <a href="mailto:aitc2075@gmail.com">aitc2075@gmail.com</a></p>
+            <p><strong>Plant Quarantine and Pesticide Management Center</strong><br><a href="tel:015010111">01-5010111</a> | <a href="https://npponepal.gov.np">npponepal.gov.np</a></p>
+            <p><strong>Nepal Agricultural Research Council (NARC)</strong><br><a href="tel:9851239889">9851239889</a> | <a href="mailto:itchitwan@gmail.com">itchitwan@gmail.com</a></p>
+        </div>
+
+        <div class="address">
+            <h3>Address</h3>
+            <a href="https://maps.app.goo.gl/5LBcttJMCPRynB2v8">Himalayan Whitehouse International College
+                <br><p>Ramshah Path, Kathmandu, Nepal</p>
+            </a>
+        </div>
+    </div>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

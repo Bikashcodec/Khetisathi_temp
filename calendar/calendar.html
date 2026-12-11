@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khetisathi - Calendar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+      <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/calendar.css">
+    <script src="../js/i18n-ne.js" defer></script>
+    <script src="js/calendar.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#2e7d32"><link rel="apple-touch-icon" href="../icons/icon-192.png">
+<script src="../js/pwa.js" defer></script>
+<script src="../js/plan.js" defer></script>
+</head>
+<body class="has-bg" style="--bg-photo:url('../images/carousel_1.jpeg')">
+    <header>
+        <a class="brand" href="../index.html" aria-label="KhetiSathi home">
+            <img src="../images/logo.png" alt="KhetiSathi logo" width="44" height="48">
+            <h2>KHETISATHI</h2>
+        </a>
+               <nav>
+            <a href="../index.html">Home</a>
+
+            <div class="dropdown">
+                <a href="../about.html">About Us ▾</a>
+                <div class="dropdown-content">
+                    <a href="../about.html">Introduction</a>
+                    <a href="../problem.html">Problem &amp; Challenges</a>
+                </div>
+            </div>
+
+            <a href="../crops/crops.html">Crops</a>
+            <a href="calendar.html">Calendar</a>
+            <a href="../fertilizer.html">Fertilizer</a>
+            <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">नेपाली</button>
+        </nav>
+    </header>
+
+    <main>
+        <h1></h1>
+        <section id="calendar-section" class="hp-calendar-module">
+
+    <!-- Header banner -->
+    <div class="hp-top-bar">
+        <div class="hp-date-badge">
+            <div class="hp-day-box">
+                <span class="hp-tithi">Selected</span>
+                <span class="hp-day-num" id="hpTopMonth"></span>
+                <span class="hp-weekday" id="hpTopSeason"></span>
+            </div>
+            <div class="hp-header-meta">
+                <h2>Krishi Patro — 12-Month &amp; Individual Crop Guide</h2>
+                <p>Compact 12-month calendar view with detailed per-crop agronomic notes</p>
+            </div>
+        </div>
+        <div class="hp-panchang-pills">
+            <span class="hp-pill" id="hpRegionPill"></span>
+            <span class="hp-pill" id="hpSeasonPill"></span>
+        </div>
+    </div>
+
+    <!-- Region picker -->
+    <div class="hp-region-bar" role="group" aria-label="Select your region">
+        <div class="hp-region-title">Select your region</div>
+        <div class="hp-region-btns">
+            <button type="button" class="hp-region-btn" data-region="mountain" aria-pressed="false">
+                <span class="hp-r-name">Mountain</span>
+                <span class="hp-r-alt">Roughly above 2,000 m</span>
+            </button>
+            <button type="button" class="hp-region-btn" data-region="hilly" aria-pressed="false">
+                <span class="hp-r-name">Hilly</span>
+                <span class="hp-r-alt">Roughly 600–2,000 m</span>
+            </button>
+            <button type="button" class="hp-region-btn" data-region="terai" aria-pressed="false">
+                <span class="hp-r-name">Terai</span>
+                <span class="hp-r-alt">Roughly below 600 m</span>
+            </button>
+        </div>
+        <p class="hp-region-desc" id="hpRegionDesc"></p>
+    </div>
+
+    <!-- Filter & search -->
+    <div class="hp-toolbar">
+        <div class="hp-tabs">
+            <button type="button" class="hp-tab-btn active" data-season="all">All Crops</button>
+            <button type="button" class="hp-tab-btn" data-season="monsoon">Monsoon (Kharif)</button>
+            <button type="button" class="hp-tab-btn" data-season="winter">Winter (Rabi)</button>
+            <button type="button" class="hp-tab-btn" data-season="spring">Spring / Summer (Zaid)</button>
+        </div>
+        <div class="hp-search">
+            <input type="text" id="hpCropSearch" placeholder="Search crop, pest, or soil...">
+        </div>
+    </div>
+
+    <div class="ks-box" id="ksYear"></div>
+
+    <div class="hp-main-grid">
+        <div>
+            <div class="hp-panel">
+                <div class="hp-panel-top">
+                    <div class="hp-month-switcher">
+                        <button type="button" class="hp-nav-btn" id="hpPrevMonth" title="Previous Month">&lsaquo;</button>
+                        <h3>All 12 Months (Compact)</h3>
+                        <button type="button" class="hp-nav-btn" id="hpNextMonth" title="Next Month">&rsaquo;</button>
+                    </div>
+                    <div class="hp-legend">
+                        <span class="hp-key"><i class="hp-swatch sw-sow"></i>Sowing</span>
+                        <span class="hp-key"><i class="hp-swatch sw-care"></i>Care</span>
+                        <span class="hp-key"><i class="hp-swatch sw-harvest"></i>Harvest</span>
+                        <span class="hp-key"><i class="hp-swatch sw-prep"></i>Prep</span>
+                    </div>
+                </div>
+
+                <p class="hp-hint">Tap a month to see what to do. The colour shows the main job of that month.</p>
+                <div class="hp-all-months-grid" id="hpAllMonthsGrid"></div>
+            </div>
+
+            <div class="hp-day-detail" id="hpDayDetail"></div>
+
+            <p class="hp-disclaimer">General guidance: exact timing changes with your altitude, local weather and crop variety. Ask your local agriculture office for advice.</p>
+
+            <!-- Individual crop details -->
+            <div class="hp-crop-detail-panel">
+                <div class="hp-crop-detail-header">
+                    <h3>Individual Crop Details</h3>
+                    <div class="hp-crop-selector" id="hpCropSelector"></div>
+                </div>
+                <div id="hpCropDetailCard"></div>
+            </div>
+        </div>
+
+        <aside>
+            <div class="hp-side-card">
+                <h3>Seasonal Crop Schedule</h3>
+                <div id="hpCropFeed"></div>
+            </div>
+
+            <div class="hp-side-card">
+                <h3>Field Checklist</h3>
+                <ul class="hp-tip-list">
+                    <li><strong>Soil Prep:</strong> Plow ahead of sowing and mix compost.</li>
+                    <li><strong>Irrigation:</strong> Adjust watering to monthly heat and crop stage.</li>
+                    <li><strong>Rotation:</strong> Rotate cereals with legumes across seasons.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+    </main>
+
+    <div class="footer">
+        <div>
+            <h3>Newsletter</h3>
+            <input type="email" placeholder="Email">
+        </div>
+
+        <div>
+            <h3>Team Avenger:</h3>
+            <p>
+                Aayush Mandal<br>
+                Anurag Chaudhary<br>
+                Basant Bam<br>
+                Bhumika Yadav<br>
+                Bikash Raj Rana Magar<br>
+            </p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <p><strong>Ministry of Agriculture and Livestock Development (MoALD)</strong><br><a href="tel:014211665">014211665</a> | <a href="mailto:gunaso@moafe.gov.np">gunaso@moafe.gov.np</a></p>
+            <p><strong>Agriculture Information and Training Center (AITC)</strong><br><a href="tel:0915422258">0915422258</a> | <a href="mailto:aitc2075@gmail.com">aitc2075@gmail.com</a></p>
+            <p><strong>Plant Quarantine and Pesticide Management Center</strong><br><a href="tel:015010111">01-5010111</a> | <a href="https://npponepal.gov.np">npponepal.gov.np</a></p>
+            <p><strong>Nepal Agricultural Research Council (NARC)</strong><br><a href="tel:9851239889">9851239889</a> | <a href="mailto:itchitwan@gmail.com">itchitwan@gmail.com</a></p>
+        </div>
+
+        <div class="address">
+            <h3>Address</h3>
+            <a href="https://maps.app.goo.gl/5LBcttJMCPRynB2v8">Himalayan Whitehouse International College</a>
+        </div>
+    </div>  
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>

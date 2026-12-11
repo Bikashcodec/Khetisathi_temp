@@ -1,0 +1,58 @@
+/* Crops page styles (cards, hero, tabs). Loaded BEFORE ../../css/style.css, same order as before. */
+body {
+  background-color: #F8F9FA;
+  color: #1F2922;
+  font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.tab-active {
+  background-color: #1B4332 !important;
+  color: #ffffff !important;
+  border-color: #1B4332 !important;
+}
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 15px;
+  width: 2px;
+  background-color: #B7E4C7;
+}
+/* Crop cards: clear picture on top, readable white body below */
+.crop-card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.crop-card:hover { transform: translateY(-3px); }
+.crop-card-img {
+  position: relative;
+  height: 12rem;
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  background-color: #D8F3DC;
+  overflow: hidden;
+}
+.crop-card-img::after {            /* soft shade only at the very top and bottom edges */
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,38,26,.45) 0%, rgba(10,38,26,0) 34%, rgba(10,38,26,0) 62%, rgba(10,38,26,.62) 100%);
+  pointer-events: none;
+}
+.crop-card-img > * { position: relative; z-index: 1; }
+.crop-card:hover .crop-card-img { background-size: 108%, cover; transition: background-size .5s ease; }
+.crop-hero-organic {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.crop-hero-overlay {
+  background: linear-gradient(
+    95deg,
+    rgba(17, 46, 32, 0.88) 0%,
+    rgba(27, 67, 50, 0.75) 55%,
+    rgba(27, 67, 50, 0.48) 100%
+  );
+}
+

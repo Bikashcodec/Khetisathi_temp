@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khetisathi - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/i18n-ne.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e7d32"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="js/pwa.js" defer></script>
+<script src="js/weather.js" defer></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html" aria-label="KhetiSathi home">
+            <img src="images/logo.png" alt="KhetiSathi logo" width="44" height="48">
+            <h2>KHETISATHI</h2>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>   
+
+            <div class="dropdown">
+                <a href="about.html">About Us ▾</a>
+                <div class="dropdown-content">
+                    <a href="about.html">Introduction</a>
+                    <a href="problem.html">Problem &amp; Challenges</a>
+                </div>
+            </div>
+
+            <a href="crops/crops.html">Crops</a>
+            <a href="calendar/calendar.html">Calendar</a>
+            <a href="fertilizer.html">Fertilizer</a>
+            <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">नेपाली</button>
+        </nav>
+    </header>
+        
+<!-- Your existing carousel code starts below -->
+   <section class="carousel" aria-label="Featured crops">
+    <div class="carousel-track">
+
+        <div class="slide">
+            <img src="images/carousel_1.jpeg" alt="Rice plants">
+            <div class="slide-text">
+                <h2>Start Your Journey</h2>
+                <a href="crops/crops.html?id=rice">Learn more</a>
+            </div>
+        </div>
+
+        <div class="slide">
+            <img src="images/carousel_2.jpeg" alt="Wheat plants">
+            <div class="slide-text">
+                <h2>Farming,irrigation,seasons</h2>
+                <a href="crops/crops.html?id=wheat">Learn more</a>
+            </div>
+        </div>
+
+        <div class="slide">
+            <video src="video/agriculture.mp4" muted playsinline preload="metadata"></video>
+            <div class="slide-text">
+                <h2>Smart farming with KhetiSathi</h2>
+                <a href="crops/crops.html">Explore crops</a>
+            </div>
+        </div>
+
+        
+
+    </div>
+
+    <button class="carousel-btn prev" aria-label="Previous slide">&#10094;</button>
+    <button class="carousel-btn next" aria-label="Next slide">&#10095;</button>
+    <div class="carousel-dots"></div>
+</section>
+   <main class="home-main">
+<div id="ksWeather" class="ks-box"></div>
+
+    <!-- 1. Search by crop -->
+    <section class="home-search">
+        <h1>Farming knowledge, simple and easy to find</h1>
+        <p>Crop guides, a seasonal calendar, irrigation and fertilizer tips, and answers to common crop problems.</p>
+
+        <form class="search-form" action="crops/crops.html" method="get">
+            <input type="search" name="q" placeholder="Search by crop, e.g. Rice" aria-label="Search by crop">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="quick-links">
+            <span>Popular:</span>
+            <a href="crops/crops.html?id=rice">Rice</a>
+            <a href="crops/crops.html?id=wheat">Wheat</a>
+            <a href="crops/crops.html?id=maize">Maize</a>
+            <a href="crops/crops.html?id=potato">Potato</a>
+        </div>
+    </section>
+
+    <!-- 2. What you can find here -->
+    <section class="section">
+        <h2 class="section-title">What you can find here</h2>
+
+        <div class="home-features">
+            <a class="feature" href="crops/crops.html">
+                <i class="fa-solid fa-seedling"></i>
+                <h3>Crop Information</h3>
+                <p>Climate, soil, sowing and harvest details for each crop.</p>
+            </a>
+
+            <a class="feature" href="calendar/calendar.html">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h3>Farming Calendar</h3>
+                <p>See what to sow, care for and harvest each month.</p>
+            </a>
+
+            <a class="feature" href="fertilizer.html">
+                <i class="fa-solid fa-droplet"></i>
+                <h3>Irrigation &amp; Fertilizer</h3>
+                <p>Basic guidance on water and nutrients for healthy crops.</p>
+            </a>
+
+            <a class="feature" href="problem.html">
+                <i class="fa-solid fa-bug"></i>
+                <h3>Crop Problems</h3>
+                <p>Common pests, diseases and challenges, and how to handle them.</p>
+            </a>
+
+            <a class="feature" href="contact.html">
+                <i class="fa-solid fa-phone"></i>
+                <h3>Useful Contacts</h3>
+                <p>Find who to ask when you need help.</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. Featured crops -->
+    <section class="section home-crops-section">
+        <h2 class="section-title">Popular crops</h2>
+
+        <div class="home-crops">
+            <a class="crop-tile" href="crops/crops.html?id=rice">
+                <img src="images/crops/rice.jpg" alt="Rice">
+                <span>Rice</span>
+            </a>
+            <a class="crop-tile" href="crops/crops.html?id=wheat">
+                <img src="images/crops/wheat.jpg" alt="Wheat">
+                <span>Wheat</span>
+            </a>
+            <a class="crop-tile" href="crops/crops.html?id=maize">
+                <img src="images/crops/maize.jpg" alt="Maize">
+                <span>Maize</span>
+            </a>
+            <a class="crop-tile" href="crops/crops.html?id=potato">
+                <img src="images/crops/potato.jpg" alt="Potato">
+                <span>Potato</span>
+            </a>
+        </div>
+
+        <a class="view-all" href="crops/crops.html">View all crops &rarr;</a>
+    </section>
+
+    <!-- 4. About the website (reuses your About page layout) -->
+ <section class="section">
+    <h2 class="section-title">Why Khetisathi?</h2>
+
+    <div class="intro">
+        <div class="intro-text">
+            <p>KhetiSathi is a smart agriculture information system that collects, stores, and analyzes real-time farm and environmental data to help farmers make better decisions on irrigation, fertilization, pest control and crop planning.</p>
+
+            <div class="regions">
+                <span>Irrigation</span>
+                <span>Fertilization</span>
+                <span>Pest Control</span>
+                <span>Crop Planning</span>
+            </div>
+        </div>
+
+        <div class="intro-image">
+            <img src="images/farm1.jpeg" alt="Close-up of wheat growing in a field">
+        </div>
+    </div>
+</section>
+
+    <!-- 5. Problems preview -->
+    <div class="problems-bg">
+        <section class="section">
+            <h2 class="section-title">Common farming challenges</h2>
+
+            <div class="home-problems">
+                <a class="problem-card" href="problem.html">
+                    <img src="images/dry_river.jpg" alt="Dry river bed">
+                    <h3>Water shortage</h3>
+                    <p>Dry rivers and springs make irrigation difficult.</p>
+                </a>
+                <a class="problem-card" href="problem.html">
+                    <img src="images/soil_acidity.jpg" alt="Acidic soil">
+                    <h3>Soil acidity</h3>
+                    <p>Acidic soil lowers yields and needs careful treatment.</p>
+                </a>
+                <a class="problem-card" href="problem.html">
+                    <img src="images/erratic_monsoon.jpg" alt="Erratic monsoon">
+                    <h3>Unpredictable monsoon</h3>
+                    <p>Late or uneven rain disturbs sowing and harvest plans.</p>
+                </a>
+            </div>
+
+            <a class="view-all" href="problem.html">Read more about challenges &rarr;</a>
+        </section>
+    </div>
+
+    <!-- 6. Help banner -->
+    <section class="home-help">
+        <h2>Need help with your crops?</h2>
+        <p>Talk to your local agriculture office.</p>
+        <a href="https://moald.gov.np/">Contact us</a>
+    </section>
+
+</main>
+
+    <div class="footer">
+        
+        <div>
+            <h3>Team Avenger:</h3>
+            <p>
+                Aayush Mandal<br>
+                Anurag Chaudhary<br>
+                Basant Bam<br>
+                Bhumika Yadav<br>
+                Bikash Raj Rana Magar<br>
+            </p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <p><strong>Ministry of Agriculture and Livestock Development (MoALD)</strong><br><a href="tel:014211665">014211665</a> | <a href="mailto:gunaso@moafe.gov.np">gunaso@moafe.gov.np</a></p>
+            <p><strong>Agriculture Information and Training Center (AITC)</strong><br><a href="tel:0915422258">0915422258</a> | <a href="mailto:aitc2075@gmail.com">aitc2075@gmail.com</a></p>
+            <p><strong>Plant Quarantine and Pesticide Management Center</strong><br><a href="tel:015010111">01-5010111</a> | <a href="https://npponepal.gov.np">npponepal.gov.np</a></p>
+            <p><strong>Nepal Agricultural Research Council (NARC)</strong><br><a href="tel:9851239889">9851239889</a> | <a href="mailto:itchitwan@gmail.com">itchitwan@gmail.com</a></p>
+        </div>
+
+        <div class="address">
+            <h3>Address</h3>
+               <a href="https://maps.app.goo.gl/5LBcttJMCPRynB2v8">Himalayan Whitehouse International College
+                <br><p>Ramshah Path, Kathmandu, Nepal</p>
+            </a>
+        </div>
+    </div>
+    <script src="js/carousel.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

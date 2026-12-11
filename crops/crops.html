@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhetiSathi (खेतीसाथी) – Nepal 34-Crop Directory &amp; Cultivation Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="css/crops.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="css/crops-overrides.css">
+    <script src="../js/i18n-ne.js" defer></script>
+    <script src="../js/i18n.js" defer></script>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#2e7d32"><link rel="apple-touch-icon" href="../icons/icon-192.png">
+<script src="../js/pwa.js" defer></script>
+</head>
+<body style="--bg-photo:url('../images/farm1.jpeg')" class="has-bg min-h-screen flex flex-col antialiased selection:bg-agri-light selection:text-agri-dark">
+
+  <!-- Top Navigation & Page Preview Switcher  -->
+  <header>
+        <a class="brand" href="../index.html" aria-label="KhetiSathi home">
+            <img src="../images/logo.png" alt="KhetiSathi logo" width="44" height="48">
+            <h2>KHETISATHI</h2>
+        </a>
+        <nav>
+            <a href="../index.html">Home</a>
+
+            <div class="dropdown">
+                <a href="../about.html">About Us ▾</a>
+                <div class="dropdown-content">
+                    <a href="../about.html">Introduction</a>
+                    <a href="../problem.html">Problem &amp; Challenges</a>
+                </div>
+            </div>
+
+            <a href="crops.html">Crops</a>
+            <a href="../calendar/calendar.html">Calendar</a>
+            <a href="../fertilizer.html">Fertilizer</a>
+            <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">नेपाली</button>
+        </nav>
+    </header>
+  <div class="bg-agri-dark text-white py-2 px-4 flex justify-center">
+<!-- Separate Page Preview Switcher + Language Toggle -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Page Switcher: crops.html vs crop-detail.html -->
+          <div class="inline-flex rounded-xl bg-black/25 p-1 border border-white/15" role="group" aria-label="View">
+            <button id="page-btn-directory" onclick="switchPageView('directory')" class="page-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white text-agri-dark shadow-sm">
+              📂 Directory
+            </button>
+            <button id="page-btn-detail" onclick="switchPageView('detail')" class="page-switch-btn px-3 py-1.5 rounded-lg text-xs font-bold transition text-white/90 hover:text-white">
+              📖 Detail Page
+            </button>
+          </div>
+
+          <!-- Global Bilingual Toggle -->
+          <div class="hidden rounded-xl bg-agri-primary/90 p-1 border border-white/15" role="group" aria-label="Language Switcher">
+            <button id="lang-both" onclick="setLangMode('both')" class="lang-btn px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition bg-agri-gold text-agri-dark shadow-sm">
+              Both (EN + ने)
+            </button>
+            <button id="lang-en" onclick="setLangMode('en')" class="lang-btn px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition text-white/90 hover:text-white">
+              English
+            </button>
+            <button id="lang-ne" onclick="setLangMode('ne')" class="lang-btn px-2.5 sm:px-3 py-1 rounded-lg text-xs font-semibold transition text-white/90 hover:text-white">
+              नेपाली
+            </button>
+          </div>
+        </div>
+  </div>
+
+  <!-- Main Application Container -->
+  <main class="flex-grow">
+
+    <!-- =========================================================
+         VIEW 1: CROP DIRECTORY PAGE (crops.html)
+    ========================================================== -->
+    <section id="directory-view" class="block">
+      <!-- Hero & Unified Search/Filter Controls -->
+      <div class="bg-gradient-to-br from-agri-dark via-agri-primary to-agri-dark text-white py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-agri-primary/30">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-6">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-agri-gold/20 text-agri-gold border border-agri-gold/40 px-3 py-1 rounded-full mb-2.5">
+              34 Crops • NARC &amp; MoALD Nepal Guide • द्वैभाषिक बाली मार्गदर्शिका
+            </span>
+            <h1 id="hero-title" class="text-2xl sm:text-4xl font-bold tracking-tight mb-2">
+              Nepal Crop Directory &amp; Cultivation Guide
+            </h1>
+            <p id="hero-subtitle" class="text-sm sm:text-base text-agri-light/90">
+              नेपालका ३४ प्रमुख अन्न, तरकारी, सागपात, कन्दमूल, दलहन तथा तेलहन बालीहरूको व्यावहारिक खेती निर्देशिका।
+            </p>
+          </div>
+
+          <!-- Search + Dropdowns Card -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xl text-gray-900">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-end">
+              <!-- Live Search Input -->
+              <div class="md:col-span-5">
+                <label for="search-input" class="block text-xs font-bold text-agri-dark mb-1.5">
+                  <span id="lbl-search">Search Crop / बाली खोज्नुहोस् (English, नेपाली, Variety)</span>
+                </label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-3.5 text-gray-400 pointer-events-none">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                    </svg>
+                  </span>
+                  <input
+                    type="text"
+                    id="search-input"
+                    placeholder="Rice, धान, आलु, काउली, Srijana, भन्टा, पिंडालु..."
+                    class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-agri-primary focus:ring-2 focus:ring-agri-primary/20 focus:outline-none text-sm"
+                  />
+                  <button
+                    id="clear-search-btn"
+                    onclick="clearSearchInput()"
+                    class="hidden absolute right-2.5 text-xs font-bold text-gray-500 hover:text-gray-800 px-1.5 py-0.5 rounded"
+                    aria-label="Clear search"
+                  >✕</button>
+                </div>
+              </div>
+
+              <!-- Crop Category Dropdown -->
+              <div class="md:col-span-3">
+                <label for="category-select" class="block text-xs font-bold text-agri-dark mb-1.5">
+                  <span id="lbl-category">Crop Category / बाली समूह</span>
+                </label>
+                <select
+                  id="category-select"
+                  onchange="handleFilterChange()"
+                  class="w-full py-2.5 px-3 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-agri-primary focus:ring-2 focus:ring-agri-primary/20 focus:outline-none text-sm font-medium text-gray-800"
+                >
+                  <option value="">All Categories / सबै बाली समूह</option>
+                  <option value="Cereals">Cereals / अन्नबाली</option>
+                  <option value="Vegetables">Vegetables / तरकारीबाली</option>
+                  <option value="Leafy Vegetables">Leafy Vegetables / सागपात</option>
+                  <option value="Roots & Tubers">Roots &amp; Tubers / कन्दमूल</option>
+                  <option value="Pulses">Pulses / दलहन बाली</option>
+                  <option value="Oilseeds">Oilseeds / तेलहन बाली</option>
+                </select>
+              </div>
+
+              <!-- Growing Season Dropdown -->
+              <div class="md:col-span-2">
+                <label for="season-select" class="block text-xs font-bold text-agri-dark mb-1.5">
+                  <span id="lbl-season">Growing Season / मौसम</span>
+                </label>
+                <select
+                  id="season-select"
+                  onchange="handleFilterChange()"
+                  class="w-full py-2.5 px-3 rounded-xl border border-gray-300 bg-gray-50 focus:bg-white focus:border-agri-primary focus:ring-2 focus:ring-agri-primary/20 focus:outline-none text-sm font-medium text-gray-800"
+                >
+                  <option value="">All Seasons / सबै मौसम</option>
+                  <option value="Spring">Spring / वसन्त</option>
+                  <option value="Summer">Summer / ग्रीष्म</option>
+                  <option value="Monsoon">Monsoon / वर्षा</option>
+                  <option value="Autumn">Autumn / शरद</option>
+                  <option value="Winter">Winter / हिउँद</option>
+                </select>
+              </div>
+
+              <!-- Clear Filters Button -->
+              <div class="md:col-span-2">
+                <button
+                  type="button"
+                  onclick="resetAllFilters()"
+                  class="w-full py-2.5 px-3 rounded-xl border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5"
+                >
+                  <span id="btn-clear-filters">Clear Filters / हटाउनुहोस्</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Search Tags -->
+            <div class="flex flex-wrap items-center gap-1.5 mt-3.5 pt-3 border-t border-gray-100 text-xs text-gray-600">
+              <span class="font-semibold text-agri-dark">Quick Search / छिटो खोज्नुहोस्:</span>
+              <button onclick="quickSearch('धान')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">धान (Rice)</button>
+              <button onclick="quickSearch('मकै')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">मकै (Maize)</button>
+              <button onclick="quickSearch('आलु')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">आलु (Potato)</button>
+              <button onclick="quickSearch('गोलभेंडा')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">गोलभेंडा (Tomato)</button>
+              <button onclick="quickSearch('काउली')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">काउली (Cauliflower)</button>
+              <button onclick="quickSearch('भन्टा')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">भन्टा (Eggplant)</button>
+              <button onclick="quickSearch('पालुङ्गो')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">पालुङ्गो (Spinach)</button>
+              <button onclick="quickSearch('पिंडालु')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">पिंडालु (Taro)</button>
+              <button onclick="quickSearch('मसुरो')" class="bg-agri-pale hover:bg-agri-light text-agri-dark px-2.5 py-1 rounded-full transition font-medium">मसुरो (Lentil)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Directory Results Grid -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <!-- Results Summary Bar -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p id="results-summary-text" class="text-sm font-bold text-agri-dark">
+              Showing <span class="text-agri-primary text-base">34</span> of 34 crops
+            </p>
+            <p class="text-xs text-gray-500">
+              Click <strong>View Guide</strong> on any crop card to open its dedicated bilingual cultivation guide page.
+            </p>
+          </div>
+          <div id="active-filter-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Responsive Cards Grid -->
+        <div id="crops-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="no-results-box" class="hidden bg-white rounded-2xl border border-gray-200 p-8 sm:p-12 text-center shadow-sm">
+          <div class="w-16 h-16 bg-agri-pale text-agri-primary rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">🌾</div>
+          <h3 class="text-lg font-bold text-agri-dark mb-1">No matching crops found / कुनै बाली फेला परेन</h3>
+          <p class="text-sm text-gray-600 max-w-md mx-auto mb-5">
+            Try selecting a different category or season from the dropdowns, or clear your search term.
+          </p>
+          <button onclick="resetAllFilters()" class="bg-agri-dark hover:bg-agri-primary text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition shadow-sm">
+            Reset All Filters / सबै फिल्टर हटाउनुहोस्
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: INDIVIDUAL CROP DETAIL PAGE (crops.html?id=...)
+    ========================================================== -->
+    <section id="detail-view" class="hidden">
+      <!-- Breadcrumb & Quick Crop Switcher Bar -->
+      <div class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs sm:text-sm text-gray-600">
+            <button onclick="switchPageView('directory')" class="hover:text-agri-dark font-medium">Directory / बाली निर्देशिका</button>
+            <span>/</span>
+            <span id="breadcrumb-crop-name" class="font-bold text-agri-dark">Rice (Paddy) (धान)</span>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Direct Crop Selector Dropdown for quick standalone testing -->
+            <label for="detail-crop-jump" class="sr-only">Switch Crop</label>
+            <select
+              id="detail-crop-jump"
+              onchange="openCropDetail(this.value)"
+              class="py-1.5 px-3 rounded-xl border border-gray-300 bg-gray-50 text-xs sm:text-sm font-semibold text-agri-dark focus:outline-none focus:border-agri-primary"
+            ></select>
+
+            <button onclick="switchPageView('directory')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-agri-dark bg-agri-light/80 hover:bg-agri-light px-3.5 py-1.5 rounded-xl transition">
+              <span>←</span>
+              <span id="btn-back-dir">Back to Directory / पछाडि जानुहोस्</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Crop Detail Container -->
+      <div id="detail-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Agriculture Knowledge Centre (AKC) & Safety Advisory Banner -->
+  <section class="bg-agri-pale border-t border-agri-light mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="bg-white rounded-2xl p-6 sm:p-7 shadow-sm border border-agri-light flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-900 px-2.5 py-1 rounded-md">
+            Safety &amp; Verification Notice • सावधानी तथा प्रमाणीकरण
+          </span>
+          <h2 class="text-base sm:text-lg font-bold text-agri-dark">
+            Verify Chemical Doses &amp; Spray Schedules Before Use (विषादी प्रयोग गर्नुअघि यकिन गर्नुहोस्)
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+            Disease treatments and doses come from agricultural reference guides and should be verified locally. Before spraying, confirm with your nearest <strong>Agriculture Knowledge Centre (कृषि ज्ञान केन्द्र - AKC)</strong> or a licensed agrovet, follow the product label, wear gloves and a mask, and observe the waiting period before harvest.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto shrink-0">
+            <div class="bg-agri-pale border border-agri-medium/30 text-agri-dark px-4 py-3 rounded-xl text-xs">
+            <div class="font-bold uppercase text-agri-primary">Land Unit / क्षेत्रफल एकाइ</div>
+            <div class="font-semibold mt-0.5">1 रोपनी (Ropani) ≈ 509 m²</div>
+            <div class="text-gray-600 text-[11px]">1 कट्ठा (Kattha) ≈ 339 m² (⅔ ropani)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div class="footer">
+        
+        <div>
+            <h3>Team Avenger:</h3>
+            <p>
+                Aayush Mandal<br>
+                Anurag Chaudhary<br>
+                Basant Bam<br>
+                Bhumika Yadav<br>
+                Bikash Raj Rana Magar<br>
+            </p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <p><strong>Ministry of Agriculture and Livestock Development (MoALD)</strong><br><a href="tel:014211665">014211665</a> | <a href="mailto:gunaso@moafe.gov.np">gunaso@moafe.gov.np</a></p>
+            <p><strong>Agriculture Information and Training Center (AITC)</strong><br><a href="tel:0915422258">0915422258</a> | <a href="mailto:aitc2075@gmail.com">aitc2075@gmail.com</a></p>
+            <p><strong>Plant Quarantine and Pesticide Management Center</strong><br><a href="tel:015010111">01-5010111</a> | <a href="https://npponepal.gov.np">npponepal.gov.np</a></p>
+            <p><strong>Nepal Agricultural Research Council (NARC)</strong><br><a href="tel:9851239889">9851239889</a> | <a href="mailto:itchitwan@gmail.com">itchitwan@gmail.com</a></p>
+        </div>
+
+        <div class="address">
+            <h3>Address</h3>
+            <a href="https://maps.app.goo.gl/5LBcttJMCPRynB2v8">Himalayan Whitehouse International College
+                <br><p>Ramshah Path, Kathmandu, Nepal</p>
+            </a>
+        </div>
+    </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: 34-CROP BILINGUAL DATASET & APPLICATION LOGIC
+  ========================================================== -->
+  <script src="js/crops.js"></script>
+    <script src="../js/chatbot.js"></script>
+</body>
+</html>

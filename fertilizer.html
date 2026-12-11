@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khetisathi - Fertilizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/i18n-ne.js" defer></script>
+    <script src="js/i18n.js" defer></script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e7d32"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="js/pwa.js" defer></script>
+<script src="js/crop-rates.js" defer></script><script src="js/plan.js" defer></script><script src="js/calc.js" defer></script><script src="js/weather.js" defer></script>
+</head>
+<body class="has-bg" style="--bg-photo:url('../images/agriculture.jpg')">
+    <header>
+        <a class="brand" href="index.html" aria-label="KhetiSathi home">
+            <img src="images/logo.png" alt="KhetiSathi logo" width="44" height="48">
+            <h2>KHETISATHI</h2>
+        </a>
+        <nav>
+            <a href="index.html">Home</a>
+
+            <div class="dropdown">
+                <a href="about.html">About Us ▾</a>
+                <div class="dropdown-content">
+                    <a href="about.html">Introduction</a>
+                    <a href="problem.html">Problem &amp; Challenges</a>
+                </div>
+            </div>
+
+             <a href="crops/crops.html">Crops</a>
+            <a href="calendar/calendar.html">Calendar</a>
+            <a href="fertilizer.html">Fertilizer</a>
+            <button type="button" class="lang-toggle" data-lang-toggle aria-label="Switch language">नेपाली</button>
+        </nav>
+    </header>
+
+    <main>
+<div id="ksWeather" class="ks-box"></div>
+<div id="ksCalc" class="ks-box"></div>
+        <section id="fertilizer-section" class="fert-module">
+    <style>
+        .fert-module {
+            --fert-primary: #2e7d32;
+            --fert-light: #e8f5e9;
+            --fert-amber: #ef6c00;
+            --fert-border: #e5e7eb;
+            --fert-text: #1f2937;
+            --fert-muted: #4b5563;
+            --fert-white: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--fert-text);
+            max-width: 1160px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            line-height: 1.6;
+        }
+
+        .fert-module * {
+            box-sizing: border-box;
+        }
+
+        .fert-header {
+            background-color: var(--fert-light);
+            border: 1px solid #c8e6c9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .fert-header h2 {
+            color: var(--fert-primary);
+            font-size: 1.75rem;
+            margin: 0 0 0.4rem 0;
+        }
+
+        .fert-header p {
+            color: var(--fert-muted);
+            margin: 0;
+        }
+
+        .fert-controls {
+            background: var(--fert-white);
+            border: 1px solid var(--fert-border);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .fert-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .fert-filter-btn {
+            padding: 0.5rem 0.95rem;
+            border: 1px solid var(--fert-border);
+            background: #f9fafb;
+            color: var(--fert-text);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .fert-filter-btn:hover {
+            border-color: var(--fert-primary);
+            color: var(--fert-primary);
+        }
+
+        .fert-filter-btn.active {
+            background-color: var(--fert-primary);
+            color: var(--fert-white);
+            border-color: var(--fert-primary);
+        }
+
+        .fert-search-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .fert-search-group input {
+            padding: 0.5rem 0.85rem;
+            border: 1px solid var(--fert-border);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            min-width: 240px;
+        }
+
+        .fert-search-group input:focus {
+            outline: none;
+            border-color: var(--fert-primary);
+        }
+
+        .fert-clear-btn {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid var(--fert-border);
+            background: #f9fafb;
+            color: var(--fert-muted);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .fert-clear-btn:hover {
+            background: #f3f4f6;
+            color: var(--fert-text);
+        }
+
+        .fert-status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--fert-muted);
+        }
+
+        .fert-quick-chips {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .fert-chip {
+            border: 1px solid #c8e6c9;
+            background: var(--fert-light);
+            color: var(--fert-primary);
+            border-radius: 999px;
+            padding: 0.2rem 0.65rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .fert-chip:hover {
+            background: var(--fert-primary);
+            color: var(--fert-white);
+        }
+
+        .fert-table-wrap {
+            background: var(--fert-white);
+            border: 1px solid var(--fert-border);
+            border-radius: 8px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .fert-table-wrap h3 {
+            margin: 0 0 0.3rem 0;
+            color: var(--fert-primary);
+            font-size: 1.3rem;
+        }
+
+        .fert-table-wrap > p {
+            margin: 0 0 1rem 0;
+            color: var(--fert-muted);
+            font-size: 0.92rem;
+        }
+
+        .fert-responsive {
+            overflow-x: auto;
+        }
+
+        .fert-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+
+        .fert-table th,
+        .fert-table td {
+            padding: 0.8rem 0.9rem;
+            border-bottom: 1px solid var(--fert-border);
+        }
+
+        .fert-table th {
+            background-color: var(--fert-light);
+            color: var(--fert-primary);
+            font-weight: 600;
+        }
+
+        mark.fert-hl {
+            background-color: #fef08a;
+            color: inherit;
+            padding: 0.05rem 0.15rem;
+            border-radius: 2px;
+        }
+
+        .fert-empty {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--fert-muted);
+            font-size: 0.95rem;
+        }
+
+        .fert-badge {
+            display: inline-block;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .fert-inorganic { background-color: #e0f2fe; color: #075985; }
+        .fert-organic { background-color: #dcfce7; color: #166534; }
+        .fert-bio { background-color: #fef3c7; color: #92400e; }
+
+        .fert-section-subhead {
+            color: var(--fert-primary);
+            font-size: 1.3rem;
+            margin: 0 0 0.3rem 0;
+        }
+
+        .fert-section-desc {
+            color: var(--fert-muted);
+            font-size: 0.92rem;
+            margin: 0 0 1.25rem 0;
+        }
+
+        .fert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .fert-card {
+            background: var(--fert-white);
+            border: 1px solid var(--fert-border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fert-card-top {
+            padding: 1rem 1.25rem;
+            color: var(--fert-white);
+        }
+
+        .fert-n { background-color: #2e7d32; }
+        .fert-p { background-color: #0277bd; }
+        .fert-k { background-color: #ef6c00; }
+
+        .fert-card-top h3 {
+            margin: 0 0 0.2rem 0;
+            font-size: 1.2rem;
+        }
+
+        .fert-card-top span {
+            font-size: 0.84rem;
+            opacity: 0.92;
+        }
+
+        .fert-card-body {
+            padding: 1.15rem 1.25rem;
+            flex-grow: 1;
+        }
+
+        .fert-card-body p {
+            margin: 0 0 0.85rem 0;
+            font-size: 0.92rem;
+            color: var(--fert-muted);
+        }
+
+        .fert-list {
+            list-style: none;
+            margin: 0;
+            padding: 0.75rem 0 0 0;
+            border-top: 1px solid var(--fert-border);
+        }
+
+        .fert-list li {
+            padding: 0.4rem 0;
+            border-bottom: 1px dashed var(--fert-border);
+            font-size: 0.91rem;
+        }
+
+        .fert-list li:last-child {
+            border-bottom: none;
+        }
+
+        .fert-tips {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--fert-amber);
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .fert-tips h4 {
+            margin: 0 0 0.45rem 0;
+            color: #92400e;
+            font-size: 1.05rem;
+        }
+
+        .fert-tips ul {
+            margin: 0 0 0 1.2rem;
+            padding: 0;
+            color: #78350f;
+            font-size: 0.92rem;
+        }
+
+        .fert-tips li {
+            margin-bottom: 0.3rem;
+        }
+    </style>
+
+    <div class="fert-header">
+        <h2>Fertilizer &amp; Soil Nutrition Guide</h2>
+        <p>Search and compare plant nutrients, organic manures, bio-fertilizers, and crop-specific recommendations.</p>
+    </div>
+
+    <div class="fert-controls">
+        <div class="fert-filters">
+            <button type="button" class="fert-filter-btn active" data-type="all" onclick="fertFilterType('all', this)">All Fertilizers</button>
+            <button type="button" class="fert-filter-btn" data-type="inorganic" onclick="fertFilterType('inorganic', this)">Chemical / Mineral</button>
+            <button type="button" class="fert-filter-btn" data-type="organic" onclick="fertFilterType('organic', this)">Organic Manure</button>
+            <button type="button" class="fert-filter-btn" data-type="bio" onclick="fertFilterType('bio', this)">Bio-Fertilizers</button>
+        </div>
+        <div class="fert-search-group">
+            <input type="search" id="fertSearchInput" oninput="fertApplyFilters()" placeholder="Search e.g. Urea, DAP, rice, yellow leaves...">
+            <button type="button" class="fert-clear-btn" onclick="fertResetSearch()">Reset</button>
+        </div>
+    </div>
+
+    <div class="fert-status-bar">
+        <span id="fertResultCount">Showing all fertilizers</span>
+        <div class="fert-quick-chips">
+            <span>Quick search:</span>
+            <button type="button" class="fert-chip" onclick="fertQuickSearch('Urea')">Urea</button>
+            <button type="button" class="fert-chip" onclick="fertQuickSearch('DAP')">DAP</button>
+            <button type="button" class="fert-chip" onclick="fertQuickSearch('Rice')">Rice</button>
+            <button type="button" class="fert-chip" onclick="fertQuickSearch('Potato')">Potato</button>
+            <button type="button" class="fert-chip" onclick="fertQuickSearch('Nitrogen')">Nitrogen</button>
+        </div>
+    </div>
+
+    <!-- Moved to Upper Side -->
+    <div class="fert-table-wrap">
+        <h3>Fertilizer Search &amp; Comparison Table</h3>
+        <p>Matches fertilizer name, type, nutrient content, crop, and application notes in real time.</p>
+        <div class="fert-responsive">
+            <table class="fert-table" id="fertComparisonTable">
+                <thead>
+                    <tr>
+                        <th>Fertilizer</th>
+                        <th>Type</th>
+                        <th>Key Nutrients</th>
+                        <th>Best Use</th>
+                        <th>Application Note</th>
+                    </tr>
+                </thead>
+                <tbody id="fertTableBody"></tbody>
+            </table>
+        </div>
+        <div class="fert-empty" id="fertEmptyState" style="display: none;">
+            No fertilizers match your current search or filter. Try another keyword or click <strong>Reset</strong>.
+        </div>
+    </div>
+
+    <h3 class="fert-section-subhead">Primary Macronutrients (N – P – K)</h3>
+    <p class="fert-section-desc">Deficiency symptoms, main sources, and application tips for core plant nutrients.</p>
+
+    <div class="fert-grid" id="fertCardsGrid">
+        <article class="fert-card" data-tags="nitrogen n urea ammonia leaves yellow vegetative">
+            <div class="fert-card-top fert-n">
+                <h3>Nitrogen (N)</h3>
+                <span>Leafy Growth &amp; Vigor</span>
+            </div>
+            <div class="fert-card-body">
+                <p>Supports stem growth, foliage development, and green chlorophyll production.</p>
+                <ul class="fert-list">
+                    <li><strong>Deficiency:</strong> Pale yellow older leaves and slow growth.</li>
+                    <li><strong>Sources:</strong> Urea, compost, manure, legumes.</li>
+                    <li><strong>Tip:</strong> Apply in split doses with moist soil.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="fert-card" data-tags="phosphorus p dap ssp roots flowering seed purple">
+            <div class="fert-card-top fert-p">
+                <h3>Phosphorus (P)</h3>
+                <span>Roots, Flowering &amp; Seed Set</span>
+            </div>
+            <div class="fert-card-body">
+                <p>Promotes early root formation, flowering, and grain or fruit development.</p>
+                <ul class="fert-list">
+                    <li><strong>Deficiency:</strong> Dark or purplish leaves and weak roots.</li>
+                    <li><strong>Sources:</strong> DAP, SSP, bone meal, compost.</li>
+                    <li><strong>Tip:</strong> Place near root zone at sowing or planting.</li>
+                </ul>
+            </div>
+        </article>
+
+        <article class="fert-card" data-tags="potassium k mop sop drought quality scorching stems">
+            <div class="fert-card-top fert-k">
+                <h3>Potassium (K)</h3>
+                <span>Stress Resistance &amp; Quality</span>
+            </div>
+            <div class="fert-card-body">
+                <p>Improves water regulation, stem strength, disease resistance, and produce quality.</p>
+                <ul class="fert-list">
+                    <li><strong>Deficiency:</strong> Scorched leaf margins and weak stalks.</li>
+                    <li><strong>Sources:</strong> MOP, SOP, compost, wood ash.</li>
+                    <li><strong>Tip:</strong> Apply basal dose at planting and top-dress if needed.</li>
+                </ul>
+            </div>
+        </article>
+    </div>
+
+    <div class="fert-tips">
+        <h4>Safe &amp; Effective Fertilizer Practices</h4>
+        <ul>
+            <li><strong>Soil Testing:</strong> Follow soil test results or local extension advice for accurate rates.</li>
+            <li><strong>Safety Gear:</strong> Wear gloves, mask, and protective clothing when handling inputs.</li>
+            <li><strong>Avoid Runoff:</strong> Do not apply soluble fertilizers right before heavy rain.</li>
+        </ul>
+    </div>
+
+    <script>
+        (function () {
+            const fertilizersData = [
+                {
+                    name: "Urea",
+                    type: "inorganic",
+                    typeLabel: "Chemical / Mineral",
+                    badgeClass: "fert-inorganic",
+                    nutrients: "Nitrogen (~46% N)",
+                    bestUse: "Rice, maize, wheat vegetative stage",
+                    note: "Use split doses when soil has moisture; avoid hot dry surface application.",
+                    keywords: "nitrogen leaf green growth top dressing"
+                },
+                {
+                    name: "DAP (Di-Ammonium Phosphate)",
+                    type: "inorganic",
+                    typeLabel: "Chemical / Mineral",
+                    badgeClass: "fert-inorganic",
+                    nutrients: "Nitrogen (~18% N) + Phosphorus (~46% P₂O₅)",
+                    bestUse: "Cereals, pulses, oilseeds at sowing",
+                    note: "Good starter fertilizer near roots for early establishment.",
+                    keywords: "phosphorus root basal sowing wheat rice maize"
+                },
+                {
+                    name: "MOP (Muriate of Potash)",
+                    type: "inorganic",
+                    typeLabel: "Chemical / Mineral",
+                    badgeClass: "fert-inorganic",
+                    nutrients: "Potassium (~60% K₂O)",
+                    bestUse: "Potato, vegetables, grains, fruits",
+                    note: "Supports drought tolerance, stem strength, and tuber/grain quality.",
+                    keywords: "potassium k potash potato tuber fruit stress"
+                },
+                {
+                    name: "SSP (Single Super Phosphate)",
+                    type: "inorganic",
+                    typeLabel: "Chemical / Mineral",
+                    badgeClass: "fert-inorganic",
+                    nutrients: "Phosphorus (~16% P₂O₅) + Sulfur (~11% S)",
+                    bestUse: "Oilseeds (mustard, groundnut), pulses, legumes",
+                    note: "Supplies sulfur alongside phosphorus for oil and seed formation.",
+                    keywords: "phosphorus sulfur oilseed mustard groundnut lentil"
+                },
+                {
+                    name: "Compost & FYM",
+                    type: "organic",
+                    typeLabel: "Organic Manure",
+                    badgeClass: "fert-organic",
+                    nutrients: "N, P, K + organic matter & humus",
+                    bestUse: "All crops during land preparation",
+                    note: "Ensure farmyard manure or compost is fully decomposed before mixing.",
+                    keywords: "organic manure compost soil health humus all crops"
+                },
+                {
+                    name: "Vermicompost",
+                    type: "organic",
+                    typeLabel: "Organic Manure",
+                    badgeClass: "fert-organic",
+                    nutrients: "Available N, P, K + beneficial microbes",
+                    bestUse: "Vegetables, nurseries, fruit seedlings",
+                    note: "Gentle nutrient release; improves soil aeration and moisture retention.",
+                    keywords: "organic worm compost nursery vegetable seedling"
+                },
+                {
+                    name: "Rhizobium / Azotobacter",
+                    type: "bio",
+                    typeLabel: "Bio-Fertilizer",
+                    badgeClass: "fert-bio",
+                    nutrients: "Natural biological nitrogen fixation",
+                    bestUse: "Legumes (lentils, chickpea, soybean) & cereals",
+                    note: "Coat seeds shortly before sowing; store packets away from direct sun.",
+                    keywords: "biofertilizer nitrogen fixation seed treatment legume pulse"
+                }
+            ];
+
+            let activeType = "all";
+
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;");
+            }
+
+            function escapeRegex(str) {
+                return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            }
+
+            function highlightText(text, query) {
+                const safeText = escapeHtml(text);
+                if (!query) return safeText;
+                const regex = new RegExp("(" + escapeRegex(query) + ")", "gi");
+                return safeText.replace(regex, '<mark class="fert-hl">$1</mark>');
+            }
+
+            window.fertFilterType = function (type, btn) {
+                activeType = type;
+                document.querySelectorAll("#fertilizer-section .fert-filter-btn").forEach(function (b) {
+                    b.classList.remove("active");
+                });
+                if (btn) btn.classList.add("active");
+                window.fertApplyFilters();
+            };
+
+            window.fertQuickSearch = function (term) {
+                const input = document.getElementById("fertSearchInput");
+                input.value = term;
+                window.fertApplyFilters();
+            };
+
+            window.fertResetSearch = function () {
+                activeType = "all";
+                document.getElementById("fertSearchInput").value = "";
+                document.querySelectorAll("#fertilizer-section .fert-filter-btn").forEach(function (b) {
+                    b.classList.toggle("active", b.dataset.type === "all");
+                });
+                window.fertApplyFilters();
+            };
+
+            window.fertApplyFilters = function () {
+                const rawQuery = document.getElementById("fertSearchInput").value.trim();
+                const query = rawQuery.toLowerCase();
+                const tokens = query ? query.split(/\s+/) : [];
+
+                const matched = fertilizersData.filter(function (item) {
+                    const typeOk = activeType === "all" || item.type === activeType;
+                    if (!typeOk) return false;
+                    if (!tokens.length) return true;
+
+                    const haystack = (
+                        item.name + " " +
+                        item.typeLabel + " " +
+                        item.nutrients + " " +
+                        item.bestUse + " " +
+                        item.note + " " +
+                        item.keywords
+                    ).toLowerCase();
+
+                    return tokens.every(function (token) {
+                        return haystack.indexOf(token) !== -1;
+                    });
+                });
+
+                const tbody = document.getElementById("fertTableBody");
+                const emptyState = document.getElementById("fertEmptyState");
+                const countLabel = document.getElementById("fertResultCount");
+
+                if (!matched.length) {
+                    tbody.innerHTML = "";
+                    emptyState.style.display = "block";
+                } else {
+                    emptyState.style.display = "none";
+                    tbody.innerHTML = matched.map(function (item) {
+                        return (
+                            "<tr>" +
+                                "<td><strong>" + highlightText(item.name, rawQuery) + "</strong></td>" +
+                                '<td><span class="fert-badge ' + item.badgeClass + '">' + highlightText(item.typeLabel, rawQuery) + "</span></td>" +
+                                "<td>" + highlightText(item.nutrients, rawQuery) + "</td>" +
+                                "<td>" + highlightText(item.bestUse, rawQuery) + "</td>" +
+                                "<td>" + highlightText(item.note, rawQuery) + "</td>" +
+                            "</tr>"
+                        );
+                    }).join("");
+                }
+
+                document.querySelectorAll("#fertCardsGrid .fert-card").forEach(function (card) {
+                    if (!tokens.length) {
+                        card.style.display = "flex";
+                        return;
+                    }
+                    const cardText = (card.innerText + " " + (card.dataset.tags || "")).toLowerCase();
+                    const matchesCard = tokens.every(function (token) {
+                        return cardText.indexOf(token) !== -1;
+                    });
+                    card.style.display = matchesCard ? "flex" : "none";
+                });
+
+                const filterText = activeType === "all" ? "all categories" : activeType;
+                const queryText = rawQuery ? ' matching "' + rawQuery + '"' : "";
+                countLabel.textContent =
+                    "Showing " + matched.length + " of " + fertilizersData.length +
+                    " fertilizers (" + filterText + ")" + queryText;
+            };
+
+            window.fertApplyFilters();
+        })();
+    </script>
+</section>
+    </main>
+
+    <div class="footer">
+     
+        <div>
+            <h3>Team Avenger:</h3>
+            <p>
+                Aayush Mandal<br>
+                Anurag Chaudhary<br>
+                Basant Bam<br>
+                Bhumika Yadav<br>
+                Bikash Raj Rana Magar<br>
+            </p>
+        </div>
+
+        <div class="footer-contacts">
+            <h3>Contacts</h3>
+            <p><strong>Ministry of Agriculture and Livestock Development (MoALD)</strong><br><a href="tel:014211665">014211665</a> | <a href="mailto:gunaso@moafe.gov.np">gunaso@moafe.gov.np</a></p>
+            <p><strong>Agriculture Information and Training Center (AITC)</strong><br><a href="tel:0915422258">0915422258</a> | <a href="mailto:aitc2075@gmail.com">aitc2075@gmail.com</a></p>
+            <p><strong>Plant Quarantine and Pesticide Management Center</strong><br><a href="tel:015010111">01-5010111</a> | <a href="https://npponepal.gov.np">npponepal.gov.np</a></p>
+            <p><strong>Nepal Agricultural Research Council (NARC)</strong><br><a href="tel:9851239889">9851239889</a> | <a href="mailto:itchitwan@gmail.com">itchitwan@gmail.com</a></p>
+        </div>
+
+        <div class="address">
+            <h3>Address</h3>
+              <a href="https://maps.app.goo.gl/5LBcttJMCPRynB2v8">Himalayan Whitehouse International College
+                <br><p>Ramshah Path, Kathmandu, Nepal</p>
+            </a>
+        </div>
+    </div>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>
