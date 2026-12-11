@@ -1,6 +1,12 @@
-// KhetiSathi chat assistant (needs server.js running)
+// KhetiSathi chat assistant (GitHub Pages: uses a Cloudflare Worker. Local: needs server.js running)
 (function () {
-  var API = (location.protocol === 'file:' || /^550\d$/.test(location.port) ? 'http://localhost:3000' : '') + '/api/chat';
+  // On GitHub Pages there is no server, so the chat talks to a small Cloudflare Worker.
+  // After deploying it, paste its address between the last two quotes on the line below, e.g.
+  //   'https://khetisathi-chat.YOUR-NAME.workers.dev/api/chat'
+  // Leave it empty to use the local server instead (node server.js).
+  var REMOTE_API = window.KS_CHAT_API || '';
+  var API = REMOTE_API
+    || ((location.protocol === 'file:' || /^550\d$/.test(location.port) ? 'http://localhost:3000' : '') + '/api/chat');
   var history = [], busy = false;
 
   // DEMO MODE: fixed answers used when the AI service is not available (not real AI)

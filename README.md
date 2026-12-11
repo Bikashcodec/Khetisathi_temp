@@ -48,4 +48,12 @@ Crop pictures live in `images/crops/` (rice, wheat, maize and potato were redraw
 
 ## Chat assistant (English / नेपाली)
 
-The site keeps its original weather, fertilizer calculator, calendar planning, and offline app features, and adds a chat assistant. For AI chat, install Node.js 18 or newer, copy `.env.example` to `.env`, add a Gemini API key (or an Anthropic API key), run `node server.js` from this folder, and open `http://localhost:3000`. The `.env` file is ignored and is not included in this ZIP. Do not upload it. The widget shows labeled demo answers when the local AI service is unavailable. Static hosting such as GitHub Pages can serve the site but cannot run this chat API.
+The chat button talks to an AI service (Gemini). The key must stay secret, so the website never calls Gemini directly.
+
+**On GitHub Pages** (no server there): run the small program in `cloudflare-worker/worker.js` on Cloudflare Workers (free),
+then paste its address into `js/chatbot.js` (the `REMOTE_API` line). Full steps: `cloudflare-worker/README.md`.
+
+**On your own computer:** install Node.js 18+, copy `.env.example` to `.env`, put your Gemini key in it, run `node server.js`
+and open `http://localhost:3000`.
+
+Never upload `.env` to GitHub. If the AI service cannot be reached, the widget shows labeled `[Demo]` answers (fixed answers, not real AI).
